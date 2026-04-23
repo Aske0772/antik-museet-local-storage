@@ -145,6 +145,35 @@ const exhibitionContainer = document.querySelector("#exhibition-container");
 // || betyder eller (i dette tilfælde - || eller lav en tom liste)
 let favoriteIds = JSON.parse(localStorage.getItem("favoriteExhibitions")) || [];
 
+// returnerer vores favorit id'er
 function isFavorite = (id){
     return favoriteIds
+}
+
+function displayExhibitions(exhibitionList) {
+const html = exhibitionList.map((item) => {
+    let star;
+
+    if (isFavorite(item.id)){
+        star = "★"
+    } else {
+        star = "☆"
+    }
+    return `
+    <article>
+    <button class="favorite-btn" data-id="${item.id}" aria-label="vælg favorit">
+    ${star}
+    </button>
+    <h2>${item.udstillingsnavn}</h2>
+    <h3><span id="periode">Periode:</span> ${item.periode}</h3>
+    <h3><span id="placering">Placering:</span> ${item.placering}</h3>
+    <p><span id="beskrivelse">Beskrivelse</span>${item.beskrivelse}</p>
+    <p>Exhibitions Start dato <time datetime="${item.startdato}"</p>
+    <p>Exhibitions Slut dato <time datetime="${item.slutdato}</p>
+    </article>
+    
+    `
+
+    });
+
 }
