@@ -139,3 +139,12 @@ const exhibitions = [
     beskrivelse: "Denne udstilling viser våben, skjolde, hjelme og gravfund fra jernalderen. Besøgende får indblik i krigskultur, forsvar og sociale hierarkier i en periode, hvor både kamp og status spillede en vigtig rolle i samfundet."
   }
 ];
+
+const exhibitionContainer = document.querySelector("#exhibition-container");
+// variabel hvor vi gemmer vores udstillingsfavoritter
+// || betyder eller (i dette tilfælde - || eller lav en tom liste)
+let favoriteIds = JSON.parse(localStorage.getItem("favoriteExhibitions")) || [];
+
+function isFavorite = (id){
+    return favoriteIds
+}
