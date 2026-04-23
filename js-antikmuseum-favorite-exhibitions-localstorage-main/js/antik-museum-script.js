@@ -172,8 +172,11 @@ const html = exhibitionList.map((item) => {
     <p>Exhibitions Slut dato <time datetime="${item.slutdato}</p>
     </article>
     
-    `
+    `;
+}).join("");
 
-    });
+exhibitionContainer.InnerHTML=html;
 
 }
+
+  
